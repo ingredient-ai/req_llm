@@ -525,7 +525,8 @@ defmodule ReqLLM.Providers.Azure.ImageTest do
       }
 
       {_req, decoded} = Azure.decode_response({request, %Req.Response{status: 200, body: body}})
-      {:ok, model} = ReqLLM.model("azure:gpt-image-1")
+      # The catalog prices gpt-image-1.5 per token; it has no price for gpt-image-1.
+      {:ok, model} = ReqLLM.model("azure:gpt-image-1.5")
 
       assert {:ok, breakdown} = ReqLLM.Billing.calculate(decoded.body.usage, model)
       assert breakdown.total > 0
